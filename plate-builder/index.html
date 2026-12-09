@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dixit Plate Builder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#14181b);--ink:light-dark(#1d2327,#e7ecef);--mute:light-dark(#61707a,#9db0ba);--line:light-dark(#e2ddd5,#2b3338);--card:light-dark(#ffffff,#1b2125);--petg:#a0582a;--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#c0322a,#ff7a70)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Overpass,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+h1{font-weight:800;font-size:clamp(26px,3.4vw,38px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-weight:800;font-size:20px;margin:26px 0 10px}
+p{margin:0 0 10px;max-width:72ch;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;cursor:pointer;min-height:42px}
+button.go{background:var(--petg);border-color:var(--petg);color:#fff;font-size:16px;padding:10px 22px}
+select{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:42px;max-width:100%}
+button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.part{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.part.on{border:2px solid var(--petg);padding:9px}
+.part img{width:100%;aspect-ratio:13/10;object-fit:contain;background:light-dark(#f3efe9,#20272b);border-radius:8px}
+.part b{font-size:15px}
+.part small{color:var(--mute);font-size:13px}
+.cnt{display:flex;align-items:center;gap:8px}
+.cnt button{min-width:42px;padding:6px 0}
+.cnt span{min-width:2ch;text-align:center;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.sum{font-weight:600}
+#log{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,Consolas,monospace;max-height:220px;overflow:auto;white-space:pre-wrap}
+.plates{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.plate{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.plate img{width:100%;aspect-ratio:1;object-fit:contain;background:light-dark(#f3efe9,#20272b);border-radius:8px}
+.plate h3{margin:8px 0 2px;font-size:17px}
+.chk{list-style:none;padding:0;margin:6px 0 0;font-size:13.5px}
+.chk li::before{content:"\2713  ";color:var(--ok);font-weight:800}
+.chk li.bad::before{content:"\2717  ";color:var(--bad)}
+.chk li.bad{color:var(--bad)}
+.file{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+</style></head>
+<body><div class="wrap">
+<h1>Dixit plate builder</h1>
+<div class="bar"><label for="ver"><b>Version of the board</b></label> <select id="ver"></select></div>
+<p>Pick the parts and how many of each. The builder lays them out on as few plates as it can, slices each plate with every part's own checked settings, and checks the result. The files are print-ready: open one in Bambu Studio and print it as it is. Every part is its own object, so you can skip any one on the printer. Filaments when you send a plate: 1 PETG for the parts, 2 white PETG for the numbers, 3 PLA in any colour (support only; PETG does not stick to it, so the support touches the part and leaves a smooth face).</p>
+<div class="bar">
+  <button data-preset="row6">Whole board, 6-card row</button>
+  <button data-preset="row4">Whole board, 4-card row</button>
+  <button data-preset="tiles">Tiles 1-6</button>
+  <button data-preset="rail6">Rail for a 6-card row</button>
+  <button data-preset="clear">Clear</button>
+</div>
+<div id="groups"></div>
+<div class="bar"><button class="go" id="go">Make the plates</button><span class="sum" id="sum"></span></div>
+<h2 id="h-log" hidden>Progress</h2><div id="log" hidden></div>
+<h2 id="h-res" hidden>Plates</h2>
+<div class="bar" id="resbar" hidden><button id="open">Open the folder</button><span class="file" id="outdir"></span></div>
+<div class="plates" id="plates"></div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+let parts = [], counts = {}, version = '';
+const PRESETS = {
+  row6: { base: 1, disc: 1, axle: 1, core: 1, extension: 2, plug: 2, tile1: 1, tile2: 1, tile3: 1, tile4: 1, tile5: 1, tile6: 1 },
+  row4: { base: 1, disc: 1, axle: 1, core: 1, plug: 2, tile1: 1, tile2: 1, tile3: 1, tile4: 1 },
+  tiles: { tile1: 1, tile2: 1, tile3: 1, tile4: 1, tile5: 1, tile6: 1 },
+  rail6: { core: 1, extension: 2, plug: 2 },
+  clear: {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function render() {
+  const groups = [...new Set(parts.map(p => p.group))];
+  $('groups').innerHTML = groups.map(g => `<h2>${esc(g)}</h2><div class="grid">${parts.filter(p => p.group === g).map(p => `
+    <div class="part ${counts[p.id] ? 'on' : ''}"><img src="/thumb/${esc(version)}/${esc(p.id)}.png" alt="">
+      <b>${esc(p.name)}</b><small>${p.w} × ${p.h} mm · about ${p.grams} g${p.colours === 2 ? ' · white inlay' : ''}</small>
+      ${p.note ? `<small>${esc(p.note)}</small>` : ''}
+      <div class="cnt"><button data-id="${esc(p.id)}" data-d="-1">−</button><span>${counts[p.id] || 0}</span><button data-id="${esc(p.id)}" data-d="1">+</button></div></div>`).join('')}</div>`).join('');
+  const n = Object.values(counts).reduce((a, b) => a + b, 0);
+  const g = parts.reduce((a, p) => a + (counts[p.id] || 0) * p.grams, 0);
+  $('sum').textContent = n ? `${n} parts, about ${Math.round(g)} g of plastic before support` : 'Nothing chosen yet';
+}
+$('groups').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  const id = b.dataset.id; counts[id] = Math.max(0, (counts[id] || 0) + +b.dataset.d); if (!counts[id]) delete counts[id]; render();
+});
+document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { counts = { ...PRESETS[b.dataset.preset] }; render(); });
+$('go').onclick = async () => {
+  $('go').disabled = true;
+  const r = await fetch('/api/build', { method: 'POST', body: JSON.stringify({ version, counts }) });
+  const j = await r.json(); if (j.error) { alert(j.error); $('go').disabled = false; return; }
+  $('go').disabled = true; poll();
+};
+$('open').onclick = () => fetch('/api/open');
+function showPlates(st) {
+  $('h-res').hidden = !st.plates.length; $('resbar').hidden = !st.plates.length; $('outdir').textContent = st.out || '';
+  $('plates').innerHTML = st.plates.map(p => {
+    const ok = p.checks.every(c => c[1]);
+    return `<div class="plate"><img src="/out/${esc(p.image)}?t=${Date.now()}" alt="">
+      <h3>Plate ${p.plate}${ok ? '' : ' (check failed: do not print)'}</h3>
+      <div>${esc(p.contents)}</div><div class="sum">${esc(p.grams || '?')} g · ${esc(p.time || '?')}${p.two_colour ? ' · brown + white' : ''}${p.pla ? ' · PLA support' : ''}</div>
+      <ul class="chk">${p.checks.map(c => `<li class="${c[1] ? '' : 'bad'}">${esc(c[0])}${c[1] ? '' : ': ' + esc(c[2])}</li>`).join('')}</ul>
+      <div class="file">${esc(p.file)}</div></div>`;
+  }).join('');
+}
+async function poll() {
+  const st = await (await fetch('/api/status')).json();
+  $('h-log').hidden = $('log').hidden = !st.log.length;
+  $('log').textContent = st.log.join('\n'); $('log').scrollTop = 1e9;
+  showPlates(st);
+  if (st.busy) setTimeout(poll, 1500); else $('go').disabled = false;
+}
+async function loadParts() {
+  $('sum').textContent = 'Loading the parts…';
+  const r = await fetch('/api/catalog?v=' + encodeURIComponent(version)); parts = await r.json();
+  if (parts.error) { $('sum').textContent = parts.error; return; }
+  const ids = new Set(parts.map(p => p.id));
+  for (const k of Object.keys(counts)) if (!ids.has(k)) delete counts[k];
+  render();
+}
+$('ver').onchange = () => { version = $('ver').value; try { localStorage.setItem('pb-version', version); } catch (e) {} loadParts(); };
+(async () => {
+  const vs = await (await fetch('/api/versions')).json();
+  let saved = null; try { saved = localStorage.getItem('pb-version'); } catch (e) {}
+  version = vs.some(v => v.id === saved) ? saved : vs[0].id;
+  $('ver').innerHTML = vs.map(v => `<option value="${esc(v.id)}"${v.id === version ? ' selected' : ''}>${esc(v.name.en)}${v.status === 'current' ? ' (current)' : ''}</option>`).join('');
+  await loadParts(); poll();
+})();
+}
+</script>
+</body></html>

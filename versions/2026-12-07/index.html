@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateau Dixit, 7 décembre 2026</title>
+<meta name="description" content="Plateau tournant pour Dixit, version du 7 décembre 2026 : montage, utilisation, pièces de rechange. / Turntable card board for Dixit, Dec 7th, 2026 version: assembly, use, spare parts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #fbf7f1; --fg: #2a211b; --muted: #6f6157; --line: #e6dccf; --card: #ffffff; --accent: #9a4f24; --accent-fg: #ffffff;
+  --soft: #f3e9dc; --warn: #fff1e0; --warn-line: #e9b77f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1b1714; --fg: #efe6dc; --muted: #b3a597; --line: #3a312a; --card: #241e1a; --accent: #e09460; --accent-fg: #1b1714;
+    --soft: #2c241e; --warn: #33261a; --warn-line: #7a5430; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #1b1714; --fg: #efe6dc; --muted: #b3a597; --line: #3a312a; --card: #241e1a; --accent: #e09460; --accent-fg: #1b1714;
+  --soft: #2c241e; --warn: #33261a; --warn-line: #7a5430; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 "Source Sans 3", system-ui, sans-serif; }
+html[data-lang="fr"] body [lang="en"], html[data-lang="en"] body [lang="fr"] { display: none !important; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(32px, 6vw, 48px); margin: 8px 0 10px; }
+h2 { font-size: 27px; margin: 46px 0 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+h3 { font-size: 19px; margin: 0 0 4px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+a { color: var(--accent); }
+.lead { font-size: 19px; color: var(--fg); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.langbtn { font: 600 15px "Source Sans 3", sans-serif; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; font-size: 15px; margin-bottom: 6px; }
+.topbar a { color: var(--accent); text-decoration: none; }
+.vsel { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.vsel select { font: 600 15px "Source Sans 3", sans-serif; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; max-width: 100%; }
+.hdr-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+nav.toc a { text-decoration: none; background: var(--soft); color: var(--fg); padding: 6px 12px; border-radius: 999px; font-size: 15px; }
+.viewers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 16px 0; }
+.viewer { display: block; text-decoration: none; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.viewer:hover { border-color: var(--accent); }
+.viewer strong { font-family: Fraunces, Georgia, serif; font-size: 20px; display: block; color: var(--accent); }
+.parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.part { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-width: 0; }
+.part img { width: 92px; height: 72px; object-fit: contain; flex: none; background: var(--soft); border-radius: 8px; }
+.part p { margin: 0; font-size: 15px; color: var(--muted); }
+.count { font-family: "Source Sans 3", sans-serif; font-size: 14px; font-weight: 600; color: var(--accent); }
+ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding: 0 0 14px 46px; max-width: 72ch; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-weight: 700; display: grid; place-items: center; }
+.note { background: var(--warn); border: 1px solid var(--warn-line); border-radius: 12px; padding: 14px 16px; margin: 14px 0; max-width: 72ch; }
+.note p:last-child { margin: 0; }
+ul.tips { padding-left: 20px; max-width: 72ch; }
+ul.tips li { margin-bottom: 8px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+th { font-weight: 600; color: var(--muted); background: var(--soft); }
+td img { width: 64px; height: 48px; object-fit: contain; display: block; }
+td.num { font-variant-numeric: tabular-nums; }
+.plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+.plate { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.plate img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--soft); border-radius: 8px; }
+.plate figcaption { font-size: 15px; margin-top: 6px; }
+code { background: var(--soft); padding: 1px 5px; border-radius: 4px; font-size: 15px; }
+footer { margin-top: 50px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <a href="../../"><span lang="fr">&larr; Toutes les versions</span><span lang="en">&larr; All versions</span></a>
+  <div class="hdr-right">
+    <label class="vsel"><span lang="fr">Version</span><span lang="en">Version</span>
+      <select id="ver" aria-label="Version"><option value="2026-12-07" selected>Dec 7th, 2026 version</option></select></label>
+    <button class="langbtn" id="lang" type="button" aria-label="Changer de langue / Switch language"><span lang="fr">English</span><span lang="en">Français</span></button>
+  </div>
+</div>
+<header>
+  <div>
+    <p class="muted" style="margin:0"><span lang="fr">Mode d&rsquo;emploi</span><span lang="en">User guide</span> &middot; <span lang="fr">Version du 7 décembre 2026</span><span lang="en">Dec 7th, 2026 version</span></p>
+    <h1><span lang="fr">Plateau tournant pour Dixit</span><span lang="en">Turntable card board for Dixit</span></h1>
+  </div>
+</header>
+
+<p class="lead"><span lang="fr">Un plateau tournant pour jouer à Dixit&nbsp;: les cartes se posent dans des cases numérotées sur une rangée qui tourne, et chacun peut la tourner vers lui pour voir toutes les cartes de sa place.</span><span lang="en">A turntable card board for playing Dixit: the cards sit in numbered tiles on a row that turns, and each player can turn it towards themselves to see every card from their seat.</span></p>
+<p><span lang="fr">Tout est imprimé en 3D. Cette page est le mode d&rsquo;emploi de la version du 7 décembre 2026&nbsp;: comment la monter, comment s&rsquo;en servir, quoi faire si la base glisse sur la table, et où trouver les fichiers pour réimprimer une pièce.</span><span lang="en">Everything is 3D printed. This page is the user guide of the Dec 7th, 2026 version: how to put it together, how to use it, what to do if the base slips on the table, and where to find the files to reprint a part.</span></p>
+
+<nav class="toc" aria-label="Sommaire">
+  <a href="#pieces"><span lang="fr">Les pièces</span><span lang="en">The parts</span></a>
+  <a href="#montage"><span lang="fr">Montage</span><span lang="en">Assembly</span></a>
+  <a href="#usage"><span lang="fr">Au quotidien</span><span lang="en">Everyday use</span></a>
+  <a href="#base"><span lang="fr">Si la base tourne</span><span lang="en">If the base turns</span></a>
+  <a href="#rechange"><span lang="fr">Pièces de rechange</span><span lang="en">Spare parts</span></a>
+  <a href="#generateur"><span lang="fr">Générateur de plateaux</span><span lang="en">Plate builder</span></a>
+</nav>
+
+<h2 id="pieces"><span lang="fr">Les pièces</span><span lang="en">The parts</span></h2>
+<div class="parts">
+<div class="part"><img src="img/parts/base.png" alt="" loading="lazy"><div><h3><span lang="fr">La base</span><span lang="en">The base</span> </h3><p><span lang="fr">Le grand X posé sur la table. Le disque tourne dessus.</span><span lang="en">The big X that sits on the table. The disc turns on it.</span></p></div></div>
+<div class="part"><img src="img/parts/disc.png" alt="" loading="lazy"><div><h3><span lang="fr">Le disque</span><span lang="en">The disc</span> </h3><p><span lang="fr">Il tourne sur la base. La barre en relief sur le dessus tient le rail.</span><span lang="en">It turns on the base. The raised bar on top holds the rail.</span></p></div></div>
+<div class="part"><img src="img/parts/axle.png" alt="" loading="lazy"><div><h3><span lang="fr">L&rsquo;axe</span><span lang="en">The axle</span> </h3><p><span lang="fr">Il passe sous la base et retient le disque. On le verrouille d&rsquo;un quart de tour.</span><span lang="en">It comes up from under the base and holds the disc down. A quarter turn locks it.</span></p></div></div>
+<div class="part"><img src="img/parts/core-rail.png" alt="" loading="lazy"><div><h3><span lang="fr">Le rail central</span><span lang="en">The core rail</span> </h3><p><span lang="fr">Le rail qui porte les cases, quatre cases de long.</span><span lang="en">The rail that carries the tiles, four tiles long.</span></p></div></div>
+<div class="part"><img src="img/parts/extension.png" alt="" loading="lazy"><div><h3><span lang="fr">Les rallonges</span><span lang="en">The extensions</span> <span class="count">&times;2</span></h3><p><span lang="fr">Une case de plus chacune, pour jouer à 5 ou 6 cartes.</span><span lang="en">One more tile each, for 5 or 6 cards.</span></p></div></div>
+<div class="part"><img src="img/parts/end-plug.png" alt="" loading="lazy"><div><h3><span lang="fr">Les bouchons</span><span lang="en">The end plugs</span> <span class="count">&times;2</span></h3><p><span lang="fr">Ils ferment l&rsquo;encoche au bout du rail.</span><span lang="en">They fill the socket at each end of the rail.</span></p></div></div>
+<div class="part"><img src="img/parts/tile-1.png" alt="" loading="lazy"><div><h3><span lang="fr">Les cases 1 à 6</span><span lang="en">Tiles 1 to 6</span> <span class="count">&times;6</span></h3><p><span lang="fr">Chaque carte se pose dans une case numérotée.</span><span lang="en">Each card sits in a numbered tile.</span></p></div></div>
+<div class="part"><img src="img/parts/tilt-wedge.png" alt="" loading="lazy"><div><h3><span lang="fr">La cale (en option)</span><span lang="en">The tilt wedge (optional)</span> </h3><p><span lang="fr">Elle se glisse entre le disque et le rail et penche la rangée de 10°.</span><span lang="en">It goes between the disc and the rail and tilts the row by 10°.</span></p></div></div>
+</div>
+
+<h2 id="montage"><span lang="fr">Montage</span><span lang="en">Assembly</span></h2>
+<p><span lang="fr">Deux vues en 3D montrent chaque étape. On peut les faire tourner avec la souris ou le doigt.</span><span lang="en">Two 3D views show every step. You can turn them with the mouse or a finger.</span></p>
+<div class="viewers">
+  <a class="viewer" href="hub-assembly.html"><strong><span lang="fr">Le cœur, pas à pas</span><span lang="en">The centre, step by step</span></strong><span lang="fr">La base, le disque et l&rsquo;axe, de près, avec une vue en coupe. En anglais.</span><span lang="en">The base, the disc and the axle, close up, with a cut-away view.</span></a>
+  <a class="viewer" href="board.html"><strong><span lang="fr">Le plateau complet</span><span lang="en">The whole board</span></strong><span lang="fr">Toutes les pièces, avec une animation du montage et de l&rsquo;utilisation. En anglais.</span><span lang="en">Every part, with an animation of the assembly and of the board in use.</span></a>
+</div>
+<ol class="steps">
+  <li><span lang="fr">Posez la base sur la table, la face granuleuse vers le haut.</span><span lang="en">Put the base on the table, the grainy face up.</span></li>
+  <li><span lang="fr">Posez le disque dessus, sa face granuleuse vers le bas, la barre en relief vers le haut.</span><span lang="en">Lay the disc on it, its grainy face down, the raised bar on top.</span></li>
+  <li><span lang="fr">L&rsquo;axe se met par en dessous. Tête en bas, tournez-le pour que ses deux ergots soient <strong>en travers</strong> de la barre du disque, puis poussez-le dans le trou de la base jusqu&rsquo;au bout. Toujours en poussant, tournez-le d&rsquo;un quart de tour, ergots <strong>dans le sens</strong> de la barre, puis lâchez&nbsp;: il descend un peu et se verrouille. Le disque ne peut plus se soulever.</span><span lang="en">The axle goes in from underneath. Head down, turn it so that its two lugs lie <strong>across</strong> the disc&rsquo;s bar, then push it up through the hole in the base as far as it goes. Still pushing, turn it a quarter turn, lugs <strong>along</strong> the bar, and let go: it drops a little and locks. The disc can no longer lift off.</span></li>
+  <li><span lang="fr">Le rail&nbsp;: pour 4 cartes, le rail central seul. Pour 5 ou 6 cartes, ajoutez une ou deux rallonges&nbsp;: chacune tombe par le haut dans l&rsquo;encoche en queue d&rsquo;aronde au bout du rail. Mettez ensuite un bouchon dans chaque encoche restée libre.</span><span lang="en">The rail: for 4 cards, the core rail on its own. For 5 or 6 cards, add one or two extensions: each drops from above into the dovetail socket at the end of the rail. Then put an end plug in each socket left empty.</span></li>
+  <li><span lang="fr">Posez le rail sur la barre du disque, décalé d&rsquo;environ 1,5&nbsp;cm, puis faites-le glisser jusqu&rsquo;au clic. Il n&rsquo;entre que dans un sens&nbsp;: s&rsquo;il bloque, essayez dans l&rsquo;autre.</span><span lang="en">Set the rail on the disc&rsquo;s bar about 1.5 cm off centre, then slide it until it clicks. It only goes on one way round: if it won&rsquo;t go, turn it round.</span></li>
+  <li><span lang="fr">Faites glisser les cases sur le rail par un bout, l&rsquo;une après l&rsquo;autre. L&rsquo;ordre n&rsquo;a pas d&rsquo;importance&nbsp;: le numéro est sur la case.</span><span lang="en">Slide the tiles onto the rail from one end, one after the other. The order doesn&rsquo;t matter: the number is on the tile.</span></li>
+</ol>
+
+<h2 id="usage"><span lang="fr">Au quotidien</span><span lang="en">Everyday use</span></h2>
+<ul class="tips">
+  <li><span lang="fr"><strong>Tourner&nbsp;:</strong> poussez doucement le rail ou le bord d&rsquo;une case. La rangée reste là où vous la laissez.</span><span lang="en"><strong>Turning:</strong> push the rail or the edge of a tile gently. The row stays where you leave it.</span></li>
+  <li><span lang="fr"><strong>Les cartes&nbsp;:</strong> chaque carte se pose dans sa case, entre les rebords. On la reprend par les coins du bas.</span><span lang="en"><strong>The cards:</strong> each card lies in its tile, inside the raised rim. Pick it up by its lower corners.</span></li>
+  <li><span lang="fr"><strong>Enlever une case&nbsp;:</strong> faites-la glisser le long du rail jusqu&rsquo;au bout.</span><span lang="en"><strong>Taking a tile off:</strong> slide it along the rail and off the end.</span></li>
+</ul>
+<div class="note">
+  <p><span lang="fr"><strong>Ne tirez jamais une case vers vous ou vers le haut.</strong> Elle peut sauter du rail et abîmer la petite arête sur laquelle elle glisse. Une case s&rsquo;enlève toujours en la faisant glisser jusqu&rsquo;au bout du rail.</span><span lang="en"><strong>Never pull a tile towards you or upwards.</strong> It can pop off the rail and damage the small ridge it slides on. A tile always comes off by sliding it to the end of the rail.</span></p>
+</div>
+<ul class="tips">
+  <li><span lang="fr"><strong>La cale (en option)&nbsp;:</strong> elle se glisse sur la barre du disque comme le rail et clique pareil. Le rail se met ensuite dessus et la rangée penche de 10° vers le côté des numéros.</span><span lang="en"><strong>The tilt wedge (optional):</strong> it slides onto the disc&rsquo;s bar like the rail and clicks the same way. The rail then goes on top of it and the row tilts by 10° towards the numbers.</span></li>
+  <li><span lang="fr"><strong>Ranger&nbsp;:</strong> faites glisser les cases hors du rail, sortez les bouchons et les rallonges vers le haut, puis faites glisser le rail de 1,5&nbsp;cm en arrière (il se déclique) et soulevez-le. Pour l&rsquo;axe&nbsp;: poussez-le, tournez-le d&rsquo;un quart de tour en arrière et retirez-le par en dessous.</span><span lang="en"><strong>Putting it away:</strong> slide the tiles off the rail, lift out the plugs and the extensions, then slide the rail back 1.5 cm (it unclicks) and lift it off. For the axle: push it up, turn it back a quarter turn and pull it out from underneath.</span></li>
+</ul>
+
+<h2 id="base"><span lang="fr">Si la base tourne avec le rail</span><span lang="en">If the base turns with the rail</span></h2>
+<p><span lang="fr">Le disque de cette version est assez lourd. Quand on tourne le rail, il frotte sur la base, et sur une table lisse la base peut tourner avec. Le dessous de la base est lisse, alors il faut lui donner de l&rsquo;accroche&nbsp;:</span><span lang="en">The disc in this version is fairly heavy. When you turn the rail it rubs on the base, and on a smooth table the base can turn with it. The underside of the base is smooth, so it needs some grip:</span></p>
+<ul class="tips">
+  <li><span lang="fr"><strong>Le plus efficace&nbsp;:</strong> des patins autocollants en silicone ou en caoutchouc (les petits patins transparents ronds, 10 à 13&nbsp;mm, vendus pour les meubles et les portes de placard). Collez-en un ou deux sous le bout de chaque branche du X. <strong>Laissez le centre libre&nbsp;:</strong> la tête de l&rsquo;axe est logée dans le creux du milieu et doit pouvoir tourner.</span><span lang="en"><strong>The best fix:</strong> self-adhesive silicone or rubber bumper pads (the small clear round ones, 10 to 13 mm, sold for furniture and cupboard doors). Stick one or two under the end of each arm of the X. <strong>Keep the centre clear:</strong> the axle&rsquo;s head sits in the recess in the middle and has to turn freely.</span></li>
+  <li><span lang="fr"><strong>Sans rien coller&nbsp;:</strong> un morceau de tapis antidérapant fin (celui des tiroirs ou des étagères) sous la base, découpé à sa forme ou simplement en carré.</span><span lang="en"><strong>Without sticking anything:</strong> a piece of thin non-slip mat (the kind for drawers or shelves) under the base, cut to its shape or just a square.</span></li>
+  <li><span lang="fr"><strong>En dépannage&nbsp;:</strong> de petites boules de pâte adhésive repositionnable (type Patafix) sous le bout des branches.</span><span lang="en"><strong>As a quick fix:</strong> small balls of removable adhesive putty (Blu-Tack or similar) under the ends of the arms.</span></li>
+  <li><span lang="fr">Une table propre et sèche aide aussi. Et pour tourner, poussez la rangée de côté plutôt que d&rsquo;appuyer dessus.</span><span lang="en">A clean, dry table helps too. And to turn the row, push it sideways rather than pressing down on it.</span></li>
+</ul>
+
+<h2 id="rechange"><span lang="fr">Pièces de rechange</span><span lang="en">Spare parts</span></h2>
+<p><span lang="fr">Si une pièce casse ou se perd, vous pouvez la réimprimer. Il y a deux sortes de fichiers&nbsp;:</span><span lang="en">If a part breaks or goes missing, you can reprint it. There are two kinds of files:</span></p>
+<ul class="tips">
+  <li><span lang="fr"><strong>STL</strong>&nbsp;: la forme de la pièce, pour n&rsquo;importe quelle imprimante 3D. Pour les cases, le numéro blanc est un fichier à part, à imprimer dans la case.</span><span lang="en"><strong>STL</strong>: the shape of the part, for any 3D printer. For the tiles, the white number is a separate file, printed inlaid in the tile.</span></li>
+  <li><span lang="fr"><strong>Fichier H2C</strong>&nbsp;: prêt à imprimer sur une Bambu Lab H2C (buse 0,4, plateau PEI texturé), déjà tranché et vérifié. On l&rsquo;ouvre dans Bambu Studio et on l&rsquo;imprime tel quel. Filaments&nbsp;: 1 = PETG marron (la pièce), 2 = PETG blanc (les numéros), 3 = PLA de n&rsquo;importe quelle couleur (seulement pour les supports&nbsp;: le PETG ne colle pas au PLA, donc le support s&rsquo;enlève proprement).</span><span lang="en"><strong>H2C file</strong>: ready to print on a Bambu Lab H2C (0.4 nozzle, textured PEI plate), already sliced and checked. Open it in Bambu Studio and print it as it is. Filaments: 1 = brown PETG (the part), 2 = white PETG (the numbers), 3 = PLA in any colour (support only: PETG does not stick to PLA, so the support comes off cleanly).</span></li>
+</ul>
+<div class="tablewrap">
+<table>
+<thead><tr><th></th><th><span lang="fr">Pièce</span><span lang="en">Part</span></th><th><span lang="fr">Forme</span><span lang="en">Shape</span></th><th><span lang="fr">Prêt à imprimer</span><span lang="en">Ready to print</span></th><th><span lang="fr">Durée</span><span lang="en">Time</span></th><th><span lang="fr">Poids</span><span lang="en">Weight</span></th><th><span lang="fr">Filaments</span><span lang="en">Filaments</span></th></tr></thead>
+<tbody>
+<tr><td><img src="img/parts/base.png" alt="" loading="lazy"></td><td><span lang="fr">Base</span><span lang="en">Base</span></td><td><a href="stl/dixit-2026-12-07_base.stl" download>STL</a></td><td><a href="print/spare-parts/dixit-2026-12-07_base_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">1 h 44</td><td class="num">54 g</td><td><span lang="fr">1 PETG marron</span><span lang="en">1 brown PETG</span></td></tr>
+<tr><td><img src="img/parts/disc.png" alt="" loading="lazy"></td><td><span lang="fr">Disque</span><span lang="en">Disc</span></td><td><a href="stl/dixit-2026-12-07_disc.stl" download>STL</a></td><td><a href="print/spare-parts/dixit-2026-12-07_disc_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">1 h 30</td><td class="num">50 g</td><td><span lang="fr">1 PETG marron, 3 PLA</span><span lang="en">1 brown PETG, 3 PLA</span></td></tr>
+<tr><td><img src="img/parts/axle.png" alt="" loading="lazy"></td><td><span lang="fr">Axe</span><span lang="en">Axle</span></td><td><a href="stl/dixit-2026-12-07_axle.stl" download>STL</a></td><td><a href="print/spare-parts/dixit-2026-12-07_axle_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">19 min</td><td class="num">2 g</td><td><span lang="fr">1 PETG marron</span><span lang="en">1 brown PETG</span></td></tr>
+<tr><td><img src="img/parts/core-rail.png" alt="" loading="lazy"></td><td><span lang="fr">Rail central</span><span lang="en">Core rail</span></td><td><a href="stl/dixit-2026-12-07_core-rail.stl" download>STL</a></td><td><a href="print/spare-parts/dixit-2026-12-07_core-rail_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">1 h 26</td><td class="num">32 g</td><td><span lang="fr">1 PETG marron, 3 PLA</span><span lang="en">1 brown PETG, 3 PLA</span></td></tr>
+<tr><td><img src="img/parts/extension.png" alt="" loading="lazy"></td><td><span lang="fr">Rallonge</span><span lang="en">Extension</span></td><td><a href="stl/dixit-2026-12-07_extension.stl" download>STL</a></td><td><a href="print/spare-parts/dixit-2026-12-07_extension_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">30 min</td><td class="num">9 g</td><td><span lang="fr">1 PETG marron, 3 PLA</span><span lang="en">1 brown PETG, 3 PLA</span></td></tr>
+<tr><td><img src="img/parts/end-plug.png" alt="" loading="lazy"></td><td><span lang="fr">Bouchon</span><span lang="en">End plug</span></td><td><a href="stl/dixit-2026-12-07_end-plug.stl" download>STL</a></td><td><a href="print/spare-parts/dixit-2026-12-07_end-plug_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">14 min</td><td class="num">1 g</td><td><span lang="fr">1 PETG marron</span><span lang="en">1 brown PETG</span></td></tr>
+<tr><td><img src="img/parts/tilt-wedge.png" alt="" loading="lazy"></td><td><span lang="fr">Cale d&rsquo;inclinaison</span><span lang="en">Tilt wedge</span></td><td><a href="stl/dixit-2026-12-07_tilt-wedge.stl" download>STL</a></td><td><a href="print/spare-parts/dixit-2026-12-07_tilt-wedge_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">55 min</td><td class="num">15 g</td><td><span lang="fr">1 PETG marron, 3 PLA</span><span lang="en">1 brown PETG, 3 PLA</span></td></tr>
+<tr><td><img src="img/parts/tile-1.png" alt="" loading="lazy"></td><td><span lang="fr">Case 1</span><span lang="en">Tile 1</span></td><td><a href="stl/dixit-2026-12-07_tile-1.stl" download>STL</a> <a href="stl/dixit-2026-12-07_tile-1-white-number.stl" download><span lang="fr">numéro</span><span lang="en">number</span></a></td><td><a href="print/spare-parts/dixit-2026-12-07_tile-1_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">50 min</td><td class="num">16 g</td><td><span lang="fr">1 PETG marron, 2 PETG blanc, 3 PLA</span><span lang="en">1 brown PETG, 2 white PETG, 3 PLA</span></td></tr>
+<tr><td><img src="img/parts/tile-2.png" alt="" loading="lazy"></td><td><span lang="fr">Case 2</span><span lang="en">Tile 2</span></td><td><a href="stl/dixit-2026-12-07_tile-2.stl" download>STL</a> <a href="stl/dixit-2026-12-07_tile-2-white-number.stl" download><span lang="fr">numéro</span><span lang="en">number</span></a></td><td><a href="print/spare-parts/dixit-2026-12-07_tile-2_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">50 min</td><td class="num">16 g</td><td><span lang="fr">1 PETG marron, 2 PETG blanc, 3 PLA</span><span lang="en">1 brown PETG, 2 white PETG, 3 PLA</span></td></tr>
+<tr><td><img src="img/parts/tile-3.png" alt="" loading="lazy"></td><td><span lang="fr">Case 3</span><span lang="en">Tile 3</span></td><td><a href="stl/dixit-2026-12-07_tile-3.stl" download>STL</a> <a href="stl/dixit-2026-12-07_tile-3-white-number.stl" download><span lang="fr">numéro</span><span lang="en">number</span></a></td><td><a href="print/spare-parts/dixit-2026-12-07_tile-3_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">50 min</td><td class="num">16 g</td><td><span lang="fr">1 PETG marron, 2 PETG blanc, 3 PLA</span><span lang="en">1 brown PETG, 2 white PETG, 3 PLA</span></td></tr>
+<tr><td><img src="img/parts/tile-4.png" alt="" loading="lazy"></td><td><span lang="fr">Case 4</span><span lang="en">Tile 4</span></td><td><a href="stl/dixit-2026-12-07_tile-4.stl" download>STL</a> <a href="stl/dixit-2026-12-07_tile-4-white-number.stl" download><span lang="fr">numéro</span><span lang="en">number</span></a></td><td><a href="print/spare-parts/dixit-2026-12-07_tile-4_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">50 min</td><td class="num">16 g</td><td><span lang="fr">1 PETG marron, 2 PETG blanc, 3 PLA</span><span lang="en">1 brown PETG, 2 white PETG, 3 PLA</span></td></tr>
+<tr><td><img src="img/parts/tile-5.png" alt="" loading="lazy"></td><td><span lang="fr">Case 5</span><span lang="en">Tile 5</span></td><td><a href="stl/dixit-2026-12-07_tile-5.stl" download>STL</a> <a href="stl/dixit-2026-12-07_tile-5-white-number.stl" download><span lang="fr">numéro</span><span lang="en">number</span></a></td><td><a href="print/spare-parts/dixit-2026-12-07_tile-5_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">50 min</td><td class="num">16 g</td><td><span lang="fr">1 PETG marron, 2 PETG blanc, 3 PLA</span><span lang="en">1 brown PETG, 2 white PETG, 3 PLA</span></td></tr>
+<tr><td><img src="img/parts/tile-6.png" alt="" loading="lazy"></td><td><span lang="fr">Case 6</span><span lang="en">Tile 6</span></td><td><a href="stl/dixit-2026-12-07_tile-6.stl" download>STL</a> <a href="stl/dixit-2026-12-07_tile-6-white-number.stl" download><span lang="fr">numéro</span><span lang="en">number</span></a></td><td><a href="print/spare-parts/dixit-2026-12-07_tile-6_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">fichier H2C</span><span lang="en">H2C file</span></a></td><td class="num">50 min</td><td class="num">16 g</td><td><span lang="fr">1 PETG marron, 2 PETG blanc, 3 PLA</span><span lang="en">1 brown PETG, 2 white PETG, 3 PLA</span></td></tr>
+</tbody>
+</table>
+</div>
+<h3 style="margin-top:22px"><span lang="fr">Le plateau entier</span><span lang="en">The whole board</span></h3>
+<p><span lang="fr">Pour tout réimprimer d&rsquo;un coup (pour 6 cartes, sans la cale)&nbsp;:</span><span lang="en">To reprint everything at once (for 6 cards, without the wedge):</span></p>
+<div class="plates">
+<figure class="plate"><img src="img/plates/full-set-1.png" alt="" loading="lazy"><figcaption><a href="print/full-set/dixit-2026-12-07_full-set_plate1-tile1-tile2-tile3-tile4-tile5_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">Plateau 1</span><span lang="en">Plate 1</span></a> <span class="muted">3 h 01, 70 g</span><br><span class="muted small"><span lang="fr">cases 1, 2, 3, 4, 5</span><span lang="en">tiles 1, 2, 3, 4, 5</span></span></figcaption></figure>
+<figure class="plate"><img src="img/plates/full-set-2.png" alt="" loading="lazy"><figcaption><a href="print/full-set/dixit-2026-12-07_full-set_plate2-tile6_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">Plateau 2</span><span lang="en">Plate 2</span></a> <span class="muted">50 min, 16 g</span><br><span class="muted small"><span lang="fr">case 6</span><span lang="en">tile 6</span></span></figcaption></figure>
+<figure class="plate"><img src="img/plates/full-set-3.png" alt="" loading="lazy"><figcaption><a href="print/full-set/dixit-2026-12-07_full-set_plate3-core-disc-extensionx2-axle-plugx2_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">Plateau 3</span><span lang="en">Plate 3</span></a> <span class="muted">3 h 28, 98 g</span><br><span class="muted small"><span lang="fr">rail central, disque, axe, 2 rallonges, 2 bouchons</span><span lang="en">core rail, disc, axle, 2 extensions, 2 end plugs</span></span></figcaption></figure>
+<figure class="plate"><img src="img/plates/full-set-4.png" alt="" loading="lazy"><figcaption><a href="print/full-set/dixit-2026-12-07_full-set_plate4-base_PETG_H2C-0.4_PEI.gcode.3mf" download><span lang="fr">Plateau 4</span><span lang="en">Plate 4</span></a> <span class="muted">1 h 44, 54 g</span><br><span class="muted small"><span lang="fr">base</span><span lang="en">base</span></span></figcaption></figure>
+</div>
+
+<h2 id="generateur"><span lang="fr">Le générateur de plateaux</span><span lang="en">The plate builder</span></h2>
+<p><span lang="fr">Pour celles et ceux qui impriment eux-mêmes&nbsp;: une petite page qu&rsquo;on lance sur un PC, où l&rsquo;on choisit les pièces et leur nombre, et qui prépare les fichiers prêts à imprimer, en les vérifiant.</span><span lang="en">For anyone printing it themselves: a small page that runs on a PC, where you pick the parts and how many of each, and it prepares checked, ready-to-print files.</span></p>
+<p><span lang="fr">Il faut Windows, Python 3 avec <code>numpy</code>, <code>trimesh</code> et <code>shapely</code>, et Bambu Studio installé. Téléchargez ce dépôt (bouton Code puis Download ZIP sur GitHub), puis double-cliquez sur <code>plate-builder/Plate Builder.bat</code> et choisissez cette version en haut de la page. Détails dans le <a href="https://github.com/mayerwin/dixit-card-board/tree/main/plate-builder">README du générateur</a>.</span><span lang="en">It needs Windows, Python 3 with <code>numpy</code>, <code>trimesh</code> and <code>shapely</code>, and Bambu Studio installed. Download this repository (Code, then Download ZIP on GitHub), then double-click <code>plate-builder/Plate Builder.bat</code> and pick this version at the top of the page. Details in the <a href="https://github.com/mayerwin/dixit-card-board/tree/main/plate-builder">plate builder&rsquo;s README</a>.</span></p>
+
+<footer>
+  <p><span lang="fr">Un accessoire imprimé en 3D pour le jeu Dixit, créé par des fans, sans lien avec Libellud, l&rsquo;éditeur du jeu. Licence MIT.</span><span lang="en">A fan-made, 3D-printed accessory for the Dixit game, not affiliated with Libellud, the game&rsquo;s publisher. MIT licence.</span>
+  <a href="https://github.com/mayerwin/dixit-card-board">GitHub</a></p>
+</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('lang');
+  function set(l) { root.setAttribute('data-lang', l); root.setAttribute('lang', l); document.title = l === 'fr' ? 'Plateau Dixit, 7 décembre 2026' : 'Dixit Board, Dec 7th, 2026'; }
+  var saved = null;
+  try { saved = localStorage.getItem('dixit-lang'); } catch (e) {}
+  if (saved === 'en' || saved === 'fr') set(saved);
+  else if (!/^fr/i.test(navigator.language || '')) set('en');
+  var sel = document.getElementById('ver');
+  if (sel) sel.addEventListener('change', function () { location.href = '../' + sel.value + '/'; });
+  btn.addEventListener('click', function () {
+    var l = root.getAttribute('data-lang') === 'fr' ? 'en' : 'fr';
+    set(l);
+    try { localStorage.setItem('dixit-lang', l); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

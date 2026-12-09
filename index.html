@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateau Dixit</title>
+<meta name="description" content="Un plateau tournant imprimé en 3D pour Dixit : modes d'emploi, vues 3D, fichiers STL et prêts à imprimer. / A 3D-printed turntable card board for Dixit: user guides, 3D views, STL and ready-to-print files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #fbf7f1; --fg: #2a211b; --muted: #6f6157; --line: #e6dccf; --card: #ffffff; --accent: #9a4f24; --accent-fg: #ffffff;
+  --soft: #f3e9dc; --ok: #2f7d4f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1b1714; --fg: #efe6dc; --muted: #b3a597; --line: #3a312a; --card: #241e1a; --accent: #e09460; --accent-fg: #1b1714;
+    --soft: #2c241e; --ok: #5cbf83; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #1b1714; --fg: #efe6dc; --muted: #b3a597; --line: #3a312a; --card: #241e1a; --accent: #e09460; --accent-fg: #1b1714;
+  --soft: #2c241e; --ok: #5cbf83; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 "Source Sans 3", system-ui, sans-serif; }
+html[data-lang="fr"] body [lang="en"], html[data-lang="en"] body [lang="fr"] { display: none !important; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 24px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; }
+.topbar a { color: var(--accent); text-decoration: none; }
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(34px, 6.5vw, 54px); margin: 26px 0 10px; }
+h2 { font-size: 27px; margin: 46px 0 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+h3 { font-size: 21px; margin: 0; }
+p { margin: 0 0 12px; max-width: 68ch; }
+a { color: var(--accent); }
+.lead { font-size: 20px; }
+.muted { color: var(--muted); }
+.langbtn { font: 600 15px "Source Sans 3", sans-serif; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.hero { margin: 18px 0 8px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--soft); }
+.hero img { display: block; width: 100%; height: auto; }
+ul.how { padding-left: 20px; max-width: 70ch; } ul.how li { margin-bottom: 6px; }
+.ver { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 12px 0; }
+.vhead { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.chip { font: 600 12px/1 "Source Sans 3", sans-serif; letter-spacing: .05em; text-transform: uppercase; padding: 6px 9px; border-radius: 6px; background: var(--soft); color: var(--muted); }
+.chip.current { background: var(--ok); color: #fff; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn { text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: 8px 15px; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.box h3 { font-size: 18px; margin-bottom: 6px; }
+.box p { font-size: 16px; margin: 0; }
+code { background: var(--soft); padding: 1px 5px; border-radius: 4px; font-size: 15px; }
+footer { margin-top: 50px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <a href="https://github.com/mayerwin/dixit-card-board">GitHub</a>
+  <button class="langbtn" id="lang" type="button" aria-label="Changer de langue / Switch language"><span lang="fr">English</span><span lang="en">Français</span></button>
+</div>
+
+<h1><span lang="fr">Plateau tournant pour Dixit</span><span lang="en">Turntable card board for Dixit</span></h1>
+<p class="lead"><span lang="fr">Les cartes se posent dans des cases numérotées sur une rangée qui tourne&nbsp;: chaque joueur la tourne vers lui et voit toutes les cartes de sa place. Tout est imprimé en 3D.</span><span lang="en">The cards sit in numbered tiles on a row that turns: each player turns it towards themselves and sees every card from their seat. Everything is 3D printed.</span></p>
+
+<div class="hero"><img src="versions/2026-12-07/img/board.jpg" alt="" width="1100" height="515"></div>
+
+<h2><span lang="fr">Comment c&rsquo;est fait</span><span lang="en">How it works</span></h2>
+<ul class="how">
+  <li><span lang="fr">Une base en X posée sur la table, et un disque qui tourne dessus, tenu par un axe qui se verrouille d&rsquo;un quart de tour.</span><span lang="en">An X-shaped base on the table, and a disc that turns on it, held by an axle that locks with a quarter turn.</span></li>
+  <li><span lang="fr">Un rail qui se clipse sur le disque. Il porte 4 cartes&nbsp;; une rallonge à chaque bout en ajoute une, jusqu&rsquo;à 6.</span><span lang="en">A rail that clicks onto the disc. It carries 4 cards; an extension at each end adds one more, up to 6.</span></li>
+  <li><span lang="fr">Des cases numérotées de 1 à 6 qui glissent sur le rail, une par carte.</span><span lang="en">Numbered tiles, 1 to 6, that slide onto the rail, one per card.</span></li>
+  <li><span lang="fr">En option, une cale qui penche la rangée de 10°.</span><span lang="en">Optionally, a wedge that tilts the row by 10°.</span></li>
+</ul>
+
+<h2 id="versions"><span lang="fr">Les versions</span><span lang="en">Versions</span></h2>
+<p><span lang="fr">Chaque version a son mode d&rsquo;emploi, ses vues 3D et ses fichiers. Les pièces de versions différentes ne vont pas forcément ensemble&nbsp;: réimprimez une pièce dans la version de votre plateau.</span><span lang="en">Each version has its own user guide, 3D views and files. Parts from different versions don&rsquo;t always fit together: reprint a part from your board&rsquo;s version.</span></p>
+<article class="ver"><div class="vhead"><h3><span lang="fr">Version du 7 décembre 2026</span><span lang="en">Dec 7th, 2026 version</span></h3><span class="chip current"><span lang="fr">Version actuelle</span><span lang="en">Current version</span></span></div>
+<p><span lang="fr">Le premier plateau complet : un disque tournant de 3,8 mm tenu par un axe quart de tour, un rail plein qui s&rsquo;y clipse, une rallonge à chaque bout pour 5 ou 6 cartes, des cases numérotées qui glissent dessus.</span><span lang="en">The first complete board: a 3.8 mm turntable disc held by a quarter-turn axle, a solid rail that clicks onto it, an extension at each end for 5 or 6 cards, numbered tiles that slide on.</span></p>
+<div class="links"><a class="btn primary" href="versions/2026-12-07/"><span lang="fr">Mode d&rsquo;emploi</span><span lang="en">User guide</span></a>
+<a class="btn" href="versions/2026-12-07/board.html"><span lang="fr">Le plateau en 3D</span><span lang="en">The board in 3D</span></a>
+<a class="btn" href="versions/2026-12-07/hub-assembly.html"><span lang="fr">Montage du centre</span><span lang="en">Centre assembly</span></a>
+<a class="btn" href="https://github.com/mayerwin/dixit-card-board/tree/main/versions/2026-12-07"><span lang="fr">Fichiers</span><span lang="en">Files</span></a></div></article>
+
+<h2 id="print"><span lang="fr">L&rsquo;imprimer</span><span lang="en">Printing it</span></h2>
+<div class="grid2">
+  <div class="box"><h3>STL</h3><p><span lang="fr">Chaque pièce dans le bon sens d&rsquo;impression, pour n&rsquo;importe quelle imprimante. Les numéros blancs des cases sont des fichiers à part, à imprimer incrustés.</span><span lang="en">Every part in print orientation, for any printer. The tiles&rsquo; white numbers are separate files, printed inlaid.</span></p></div>
+  <div class="box"><h3><span lang="fr">Prêts à imprimer</span><span lang="en">Ready to print</span></h3><p><span lang="fr">Fichiers Bambu Studio déjà tranchés et vérifiés, pour Bambu Lab H2C, buse 0,4, plateau PEI texturé. Une pièce par fichier, ou le plateau entier.</span><span lang="en">Bambu Studio files, already sliced and checked, for the Bambu Lab H2C, 0.4 nozzle, textured PEI plate. One part per file, or the whole board.</span></p></div>
+  <div class="box"><h3><span lang="fr">Filaments</span><span lang="en">Filaments</span></h3><p><span lang="fr">1&nbsp;: PETG pour les pièces. 2&nbsp;: PETG blanc pour les numéros. 3&nbsp;: PLA de n&rsquo;importe quelle couleur, seulement pour les supports&nbsp;: le PETG n&rsquo;y colle pas, donc ils se détachent proprement.</span><span lang="en">1: PETG for the parts. 2: white PETG for the numbers. 3: PLA in any colour, for the support only: PETG doesn&rsquo;t stick to it, so it comes off cleanly.</span></p></div>
+  <div class="box"><h3><span lang="fr">Générateur de plateaux</span><span lang="en">Plate builder</span></h3><p><span lang="fr">Une petite application locale&nbsp;: on choisit la version, les pièces et leur nombre, elle prépare et vérifie les plateaux. Windows, Python 3 et Bambu Studio. <a href="https://github.com/mayerwin/dixit-card-board/tree/main/plate-builder">Mode d&rsquo;emploi</a>.</span><span lang="en">A small local app: pick the version, the parts and how many of each, and it prepares and checks the plates. Windows, Python 3 and Bambu Studio. <a href="https://github.com/mayerwin/dixit-card-board/tree/main/plate-builder">How to use it</a>.</span></p></div>
+</div>
+
+<footer>
+  <p><span lang="fr">Un accessoire imprimé en 3D pour le jeu Dixit, créé par des fans, sans lien avec Libellud, l&rsquo;éditeur du jeu. Licence MIT. Remarques et idées&nbsp;: <a href="https://github.com/mayerwin/dixit-card-board/issues">GitHub Issues</a>.</span><span lang="en">A fan-made, 3D-printed accessory for the Dixit game, not affiliated with Libellud, the game&rsquo;s publisher. MIT licence. Feedback and ideas: <a href="https://github.com/mayerwin/dixit-card-board/issues">GitHub Issues</a>.</span></p>
+</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('lang');
+  function set(l) { root.setAttribute('data-lang', l); root.setAttribute('lang', l); document.title = l === 'fr' ? 'Plateau Dixit' : 'Dixit Card Board'; }
+  var saved = null;
+  try { saved = localStorage.getItem('dixit-lang'); } catch (e) {}
+  if (saved === 'en' || saved === 'fr') set(saved);
+  else if (!/^fr\b/i.test(navigator.language || '')) set('en');
+  btn.addEventListener('click', function () {
+    var l = root.getAttribute('data-lang') === 'fr' ? 'en' : 'fr';
+    set(l);
+    try { localStorage.setItem('dixit-lang', l); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

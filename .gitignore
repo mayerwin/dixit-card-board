@@ -1,0 +1,4 @@
+plate-builder/_work/
+plate-builder/output/
+__pycache__/
+*.pyc
