@@ -58,6 +58,16 @@ versions/<version>/
 plate-builder/             the plate builder app
 ```
 
+## Also for Dixit
+
+<table>
+<tr>
+<td align="center" width="33%" valign="top"><a href="https://github.com/mayerwin/dixit-voting-dial"><img src="https://raw.githubusercontent.com/mayerwin/dixit-voting-dial/main/img/dial-card.png" alt="Voting dial" height="140"></a><br><b><a href="https://github.com/mayerwin/dixit-voting-dial">Voting dial, 1 to 10</a></b><br>Each player turns their dial to the number of the card they vote for. A remix of MartijnR's dial, in three sizes.</td>
+<td align="center" width="33%" valign="top"><a href="https://makerworld.com/en/models/937008-dixit-rabbit"><img src="https://makerworld.bblmw.com/makerworld/model/US1bca199c55f860/design/2025-01-01_c817a4bbb38248.jpg?x-oss-process=image/resize,w_400" alt="Dixit Rabbit" height="140"></a><br><b><a href="https://makerworld.com/en/models/937008-dixit-rabbit">Dixit Rabbit</a></b> by Myxtero<br>A scoring rabbit like the game's, to replace a lost one.</td>
+<td align="center" width="33%" valign="top"><a href="https://makerworld.com/en/models/2205983-mini-rabbit"><img src="https://makerworld.bblmw.com/makerworld/model/USbf9a18c6af75f5/design/2026-01-06_6ae97e40d553f8.png?x-oss-process=image/resize,w_400" alt="Mini Rabbit" height="140"></a><br><b><a href="https://makerworld.com/en/models/2205983-mini-rabbit">Mini Rabbit</a></b> by DearRazor<br>A tiny rabbit, 19 mm long.</td>
+</tr>
+</table>
+
 ## Feedback
 
 Ideas, problems, photos of your print: [GitHub Issues](https://github.com/mayerwin/dixit-card-board/issues).
